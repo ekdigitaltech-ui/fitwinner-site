@@ -45,7 +45,7 @@ const faqTR = faqKeys.map(q => {
   return [unent(qt), unent(at)];
 });
 const faqEN = faqKeys.map(q => [EN[q], EN['a' + q.slice(1)]]);
-html = putLd(html, ld('tr', 'https://fitwinner.app/', metaOf(html, /<title>([^<]*)</), metaOf(html, /<meta name="description" content="([^"]*)"/), faqTR));
+html = putLd(html, ld('tr', 'https://tr.fitwinner.app/', metaOf(html, /<title>([^<]*)</), metaOf(html, /<meta name="description" content="([^"]*)"/), faqTR));
 writeFileSync(root + 'index.html', html);
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -77,9 +77,9 @@ html = html
   .replace('<html lang="tr">', '<html lang="en" data-lang="en">')
   .replace(/<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`)
   .replace(/(<meta name="description" content=")[^"]*/, `$1${attr(head.desc)}`)
-  .replace('<link rel="canonical" href="https://fitwinner.app/">', '<link rel="canonical" href="https://fitwinner.app/en/">')
+  .replace('<link rel="canonical" href="https://tr.fitwinner.app/">', '<link rel="canonical" href="https://fitwinner.app/en/">')
   .replace('<meta property="og:locale" content="tr_TR">\n<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="tr_TR">')
-  .replace('<meta property="og:url" content="https://fitwinner.app/">', '<meta property="og:url" content="https://fitwinner.app/en/">')
+  .replace('<meta property="og:url" content="https://tr.fitwinner.app/">', '<meta property="og:url" content="https://fitwinner.app/en/">')
   .replace(/(<meta property="og:title" content=")[^"]*/, `$1${attr(head.title)}`)
   .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${attr(head.title)}`)
   .replace(/(<meta property="og:description" content=")[^"]*/, `$1${attr(head.ogDesc)}`)
