@@ -15,7 +15,7 @@ App Store'a çıkınca: "Yakında App Store'da" yerlerini Apple'ın resmi rozeti
 ## İngilizce sayfa (/en/)
 `en/index.html` elle düzenlenmez; `index.html` ya da `assets/js/i18n.js` değişince yeniden üret:
 `node tools/build-en.mjs`. Sayfa İngilizce metni HTML'de taşır (önizleme botları JS çalıştırmaz)
-ve `assets/img/og-en-1200x630.jpg` paylaşım görselini kullanır. İngilizce paylaşımlarda https://fitwinner.app/en/ linkini kullan.
+ve `assets/img/og-en-1200x630.jpg` paylaşım görselini kullanır. İngilizce paylaşımlarda https://fitwinner.app/, Türkçe paylaşımlarda https://tr.fitwinner.app/ linkini kullan. Türkçe kaynak `index.tr.html`; `node tools/build-en.mjs` İngilizce `index.html` ve eski `/en/` yönlendirmelerini üretir.
 
 ## Ölçüm
 Yok. Google Analytics ve Meta Pixel 22 Kasım 2026'da kaldırıldı (veri sorumlusu kararı); site çerez koymaz,

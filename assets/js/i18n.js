@@ -174,13 +174,13 @@
     document.dispatchEvent(new CustomEvent('fw:lang', { detail: lang }));
   }
 
-  // /en/ is a separate, pre-translated page (so link previews can be English); it pins its
-  // language, and switching to Turkish goes to the Turkish page.
+  // The English page (fitwinner.app/) is pre-translated (so link previews are English) and pins its
+  // language; Turkish is on tr.fitwinner.app.
   var pinned = document.documentElement.getAttribute('data-lang');
   // tr.fitwinner.app (the Turkish page hosted in Türkiye) is Turkish only: no browser-language switch;
   // English means the English site (it describes the app outside Türkiye, where AI is offered).
   var trHost = location.hostname === 'tr.fitwinner.app';
-  var enUrl = trHost ? 'https://fitwinner.app/en/' : '/en/';
+  var enUrl = trHost ? 'https://fitwinner.app/?lang=en' : '/';
 
   function initial() {
     if (pinned) return pinned;
@@ -195,8 +195,8 @@
     set: function (lang) {
       // Turkish lives on tr.fitwinner.app (hosted in Türkiye): the TR button on fitwinner.app goes there.
       if (!trHost && lang === 'tr') { location.href = 'https://tr.fitwinner.app/' + location.hash; return; }
-      if (pinned && lang !== pinned) { location.href = '/en/'; return; }
-      // English always lives at /en/ so the address people copy has an English link preview.
+      if (pinned && lang !== pinned) { location.href = '/'; return; }
+      // English always lives at fitwinner.app/ so the address people copy has an English link preview.
       if (!pinned && lang === 'en') { location.href = enUrl + location.hash; return; }
       apply(lang);
       var url = new URL(location.href);

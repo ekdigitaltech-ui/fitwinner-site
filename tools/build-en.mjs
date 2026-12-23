@@ -1,13 +1,13 @@
-// Generates en/index.html from index.html: English text baked into the HTML (crawlers and
+// Generates index.html (English, the fitwinner.app root) from index.tr.html (Turkish source, served on tr.fitwinner.app): English text baked into the HTML (crawlers and
 // link-preview bots don't run JS), English meta/OG tags and the og-en-1200x630-*.jpg preview image, and asset paths one
 // level up. Run after editing index.html or assets/js/i18n.js:  node tools/build-en.mjs
-// Also (re)writes the schema.org JSON-LD block in BOTH index.html and en/index.html from the visible FAQ
+// Also (re)writes the schema.org JSON-LD block in BOTH index.tr.html and index.html from the visible FAQ
 // and meta text, so structured data always matches what the page shows.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url).pathname;
-let html = readFileSync(root + 'index.html', 'utf8');
+let html = readFileSync(root + 'index.tr.html', 'utf8');
 const js = readFileSync(root + 'assets/js/i18n.js', 'utf8');
 const EN = vm.runInNewContext('(' + js.slice(js.indexOf('var EN = {') + 'var EN = '.length, js.indexOf('};', js.indexOf('var EN = {')) + 1) + ')');
 
@@ -46,7 +46,7 @@ const faqTR = faqKeys.map(q => {
 });
 const faqEN = faqKeys.map(q => [EN[q], EN['a' + q.slice(1)]]);
 html = putLd(html, ld('tr', 'https://tr.fitwinner.app/', metaOf(html, /<title>([^<]*)</), metaOf(html, /<meta name="description" content="([^"]*)"/), faqTR));
-writeFileSync(root + 'index.html', html);
+writeFileSync(root + 'index.tr.html', html);
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = s => esc(s).replace(/"/g, '&quot;');
@@ -77,17 +77,26 @@ html = html
   .replace('<html lang="tr">', '<html lang="en" data-lang="en">')
   .replace(/<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`)
   .replace(/(<meta name="description" content=")[^"]*/, `$1${attr(head.desc)}`)
-  .replace('<link rel="canonical" href="https://tr.fitwinner.app/">', '<link rel="canonical" href="https://fitwinner.app/en/">')
+  .replace('<link rel="canonical" href="https://tr.fitwinner.app/">', '<link rel="canonical" href="https://fitwinner.app/">')
   .replace('<meta property="og:locale" content="tr_TR">\n<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="tr_TR">')
-  .replace('<meta property="og:url" content="https://tr.fitwinner.app/">', '<meta property="og:url" content="https://fitwinner.app/en/">')
+  .replace('<meta property="og:url" content="https://tr.fitwinner.app/">', '<meta property="og:url" content="https://fitwinner.app/">')
   .replace(/(<meta property="og:title" content=")[^"]*/, `$1${attr(head.title)}`)
   .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${attr(head.title)}`)
   .replace(/(<meta property="og:description" content=")[^"]*/, `$1${attr(head.ogDesc)}`)
   .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${attr(head.ogDesc)}`)
   .replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${attr(head.ogAlt)}`)
   .replace(/assets\/img\/og-tr-(1200x630[\w-]*\.jpg)/g, 'assets/img/og-en-$1') // any suffix: og-tr-…-c.jpg -> og-en-…-c.jpg
-  .replace(/(href|src)="assets\//g, '$1="../assets/');
+  ;
 
-html = putLd(html, ld('en', 'https://fitwinner.app/en/', head.title, head.desc, faqEN));
-writeFileSync(root + 'en/index.html'.replace(/^/, ''), html, { flag: 'w' }, mkdirSync(root + 'en', { recursive: true }));
-console.log('en/index.html written' + (missing.length ? '; no English for: ' + [...new Set(missing)].join(', ') : ''));
+html = putLd(html, ld('en', 'https://fitwinner.app/', head.title, head.desc, faqEN));
+writeFileSync(root + 'index.html', html);
+// Old /en/ addresses (shared links, App Store) forward to the English root; ?lang=en keeps a Turkish
+// browser on the English page the link was meant for.
+const stub = to => '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>FitWinner</title>\n' +
+  `<link rel="canonical" href="https://fitwinner.app${to}">\n<meta name="robots" content="noindex">\n` +
+  `<meta http-equiv="refresh" content="0; url=${to}?lang=en">\n` +
+  `<script>location.replace('${to}?lang=en' + location.hash)</script>\n</head>\n<body><a href="${to}?lang=en">FitWinner</a></body>\n</html>\n`;
+mkdirSync(root + 'en/handbook', { recursive: true });
+writeFileSync(root + 'en/index.html', stub('/'));
+writeFileSync(root + 'en/handbook/index.html', stub('/handbook/'));
+console.log('index.html (English) and /en/ forwards written' + (missing.length ? '; no English for: ' + [...new Set(missing)].join(', ') : ''));

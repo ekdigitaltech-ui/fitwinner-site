@@ -12,7 +12,7 @@ Türkçe: FitWinner, kalori takibini antrenmanınla birleştiren bir iPhone ve A
 - Meal timing around training (before, during, after a session) and food suggestions from remaining calories
 - Food logging with a food database that includes Turkish dishes; recipes built from ingredients
 - Fluid tracking, a general supplement catalogue with evidence levels (no personal recommendations or doses), workout reminders with "Done" / "Snooze"
-- Coach answering preset questions on the phone (no free-text input); user guide (PDF): https://fitwinner.app/en/handbook/
+- Coach answering preset questions on the phone (no free-text input); user guide (PDF): https://fitwinner.app/handbook/
 
 ## Key facts
 - Platforms: iPhone; Apple Watch optional (not required)
@@ -27,13 +27,13 @@ Türkçe: FitWinner, kalori takibini antrenmanınla birleştiren bir iPhone ve A
 - Availability: closed beta; App Store release will be announced on fitwinner.app
 
 ## Links
-- Website (Turkish): https://fitwinner.app/
-- Website (English): https://fitwinner.app/en/
+- Website (Turkish): https://tr.fitwinner.app/
+- Website (English): https://fitwinner.app/
 - Instagram: https://www.instagram.com/fitwinner.app/
 - Privacy Policy: https://ekdigitaltech-ui.github.io/fitwinner-legal/privacy/
 - Terms of Use: https://ekdigitaltech-ui.github.io/fitwinner-legal/terms/
 - KVKK notice (Turkish): https://ekdigitaltech-ui.github.io/fitwinner-legal/kvkk/
-- User guide: https://fitwinner.app/handbook/ (Turkish), https://fitwinner.app/en/handbook/ (English)
+- User guide: https://fitwinner.app/handbook/ (English), https://tr.fitwinner.app/handbook/ (Turkish)
 
 ## Contact
 - Developer: EK Digital Technologies OÜ

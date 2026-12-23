@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Turkish source pages: served on tr.fitwinner.app, not from here.
+Disallow: /index.tr.html
+Disallow: /handbook/index.tr.html
+
 Sitemap: https://fitwinner.app/sitemap.xml
