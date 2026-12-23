@@ -61,13 +61,16 @@ html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g
 // Translated attributes, e.g. aria-label.
 html = html.replace(/(<[^>]*\bdata-i18n-attr="([\w-]+):([^"]+)"[^>]*>)/g, (m, tagStr, name, key) =>
   key in EN ? tagStr.replace(new RegExp(name + '="[^"]*"'), `${name}="${attr(EN[key])}"`) : m);
+// Language-specific links (see i18n.js): English hrefs, English-only elements shown.
+html = html.replace(/<a href="[^"]*" data-href-en="([^"]*)"/g, '<a href="$1" data-href-en="$1"');
+html = html.replace(/ data-only="en" hidden/g, ' data-only="en"');
 // Numbers in English format.
 html = html.replace(/(data-count="(\d+)"[^>]*>)([\d.]+)</g, (m, open, n) => open + (+n).toLocaleString('en-US') + '<');
 
 const head = {
   title: EN['meta.title'],
   desc: EN['meta.desc'],
-  ogDesc: 'Your daily calorie target, training plan and form score are calculated right on your phone, based on what you share during setup and your daily logs. If you\'d like, the AI interprets the results for you in plain language.',
+  ogDesc: 'Your daily calorie target, training plan and form score are calculated right on your phone, based on what you share during setup and your daily logs. With Premium, your form and week are also interpreted on your phone, in plain language.',
   ogAlt: 'FitWinner: Calories, training and recovery. In one place. A phone showing the daily calorie target, form score and calories cards.',
 };
 html = html
