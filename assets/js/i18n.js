@@ -177,8 +177,10 @@
   // /en/ is a separate, pre-translated page (so link previews can be English); it pins its
   // language, and switching to Turkish goes to the Turkish page.
   var pinned = document.documentElement.getAttribute('data-lang');
-  // tr.fitwinner.app (the Turkish page hosted in Türkiye) has no /en/: switch language in place there.
-  var inPlace = location.hostname === 'tr.fitwinner.app';
+  // tr.fitwinner.app (the Turkish page hosted in Türkiye) is Turkish only: no browser-language switch;
+  // English means the English site (it describes the app outside Türkiye, where AI is offered).
+  var trHost = location.hostname === 'tr.fitwinner.app';
+  var enUrl = trHost ? 'https://fitwinner.app/en/' : '/en/';
 
   function initial() {
     if (pinned) return pinned;
@@ -193,7 +195,7 @@
     set: function (lang) {
       if (pinned && lang !== pinned) { location.href = lang === 'tr' ? '/?lang=tr' : '/en/'; return; }
       // English always lives at /en/ so the address people copy has an English link preview.
-      if (!pinned && !inPlace && lang === 'en') { location.href = '/en/' + location.hash; return; }
+      if (!pinned && lang === 'en') { location.href = enUrl + location.hash; return; }
       apply(lang);
       var url = new URL(location.href);
       url.searchParams.set('lang', lang);
@@ -205,7 +207,8 @@
   var start = initial();
   // ?lang=en or an English browser on the Turkish page: go to /en/ (bots don't run JS, so only
   // /en/ can show an English preview; the address bar then holds the shareable English URL).
-  if (!pinned && !inPlace && start === 'en') { location.replace('/en/' + location.hash); return; }
+  if (!pinned && !trHost && start === 'en') { location.replace(enUrl + location.hash); return; }
+  if (trHost) start = 'tr';
   if (start !== 'tr') apply(start);
 
   document.querySelectorAll('.lang button').forEach(function (b) {
