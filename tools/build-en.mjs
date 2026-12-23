@@ -70,7 +70,7 @@ html = html.replace(/(data-count="(\d+)"[^>]*>)([\d.]+)</g, (m, open, n) => open
 const head = {
   title: EN['meta.title'],
   desc: EN['meta.desc'],
-  ogDesc: 'Your daily calorie target, training plan and form score are calculated right on your phone, based on what you share during setup and your daily logs. With Premium, your form and week are also interpreted on your phone, in plain language.',
+  ogDesc: 'Your daily calorie target, training plan and form score are calculated right on your phone, based on what you share during setup and your daily logs. With Premium, the AI interprets the results for you in plain language.',
   ogAlt: 'FitWinner: Calories, training and recovery. In one place. A phone showing the daily calorie target, form score and calories cards.',
 };
 html = html

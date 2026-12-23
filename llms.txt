@@ -1,6 +1,6 @@
 # FitWinner
 
-> FitWinner is an iPhone and Apple Watch app that connects calorie tracking to your training. Your daily calorie target, macros and a daily form score (recovery) are calculated on your phone with fixed formulas from your own data; with Premium the app interprets those numbers in plain language on the phone; optional AI comments are available outside Türkiye. Made by EK Digital Technologies OÜ. Status: closed beta, coming soon to the App Store.
+> FitWinner is an iPhone and Apple Watch app that connects calorie tracking to your training. Your daily calorie target, macros and a daily form score (recovery) are calculated on your phone with fixed formulas from your own data; with Premium, AI turns those numbers into plain-language comments (optional, with consent; not offered in Türkiye, where comments are written on the phone). Made by EK Digital Technologies OÜ. Status: closed beta, coming soon to the App Store.
 
 Türkçe: FitWinner, kalori takibini antrenmanınla birleştiren bir iPhone ve Apple Watch uygulamasıdır. Günlük kalori hedefin, makroların ve form skorun telefonunda, senin verilerinle hesaplanır; Premium'da formun ve haftan da telefonunda yorumlanır. Türkiye'de yapay zekâ kullanılmaz.
 
