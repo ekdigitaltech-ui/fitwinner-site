@@ -193,7 +193,9 @@
   window.FWI18n = {
     lang: function () { return current; },
     set: function (lang) {
-      if (pinned && lang !== pinned) { location.href = lang === 'tr' ? '/?lang=tr' : '/en/'; return; }
+      // Turkish lives on tr.fitwinner.app (hosted in Türkiye): the TR button on fitwinner.app goes there.
+      if (!trHost && lang === 'tr') { location.href = 'https://tr.fitwinner.app/' + location.hash; return; }
+      if (pinned && lang !== pinned) { location.href = '/en/'; return; }
       // English always lives at /en/ so the address people copy has an English link preview.
       if (!pinned && lang === 'en') { location.href = enUrl + location.hash; return; }
       apply(lang);
