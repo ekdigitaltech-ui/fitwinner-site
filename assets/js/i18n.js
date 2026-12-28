@@ -18,7 +18,7 @@
     'm.form': 'Form', 'm.good': 'good', 'm.calories': 'Calories', 'm.calendar': 'Calendar',
     'm.week': '4 sessions planned this week · match on Saturday',
     'fc.left': 'Left', 'fc.hrv': 'HRV · 7 days', 'fc.next': 'Weekly tempo', 'fc.session': '5 × 60 min Tennis',
-    'shot.home': 'assets/img/shots/en/home.webp', 'shot.calorie': 'assets/img/shots/en/calorie.webp', 'shot.form': 'assets/img/shots/en/form.webp', 'shot.calendar': 'assets/img/shots/en/calendar.webp',
+    'shot.home': 'assets/img/shots/en/home.webp', 'shot.calorie': 'assets/img/shots/en/calorie.webp', 'shot.form': 'assets/img/shots/en/form.webp', 'shot.calendar': 'assets/img/shots/en/calendar.webp', 'shot.food': 'assets/img/shots/en/food.webp',
     'nav.sports': 'Sports',
     'sp.football': 'Football', 'sp.running': 'Running', 'sp.basketball': 'Basketball', 'sp.swimming': 'Swimming',
     'sp.tennis': 'Tennis', 'sp.cycling': 'Cycling', 'sp.boxing': 'Boxing', 'sp.volleyball': 'Volleyball',
