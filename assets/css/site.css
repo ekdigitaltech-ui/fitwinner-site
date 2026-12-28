@@ -503,6 +503,8 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; bord
 .foot-links a { color: var(--muted); text-decoration: none; }
 .foot-links a:hover { color: var(--text); text-decoration: underline; }
 .tm { margin-top: 26px; font-size: 12px; }
+.foot-med { margin-top: 10px; }
+.foot-med a, .foot-addr a { color: inherit; }
 
 /* ---------- reveal defaults (final state is the CSS default) ---------- */
 [data-reveal], [data-anim] { will-change: auto; }
