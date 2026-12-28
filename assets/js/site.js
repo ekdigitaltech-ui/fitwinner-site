@@ -122,7 +122,6 @@
   var counter = { p: 0 };
   var stageTl = gsap.timeline({ paused: true, defaults: { ease: scrubStage ? 'none' : 'expo.out', duration: 1.2 } });
   stageTl.from('.hero-phone', { y: 120, rotateX: 18, opacity: 0, duration: 1.6 }, 0)
-    .from('.float-card', { y: 60, scale: 0.85, opacity: 0, stagger: 0.12, duration: 1.2 }, 0.45)
     .from('.ring-deco', { scale: 0.6, opacity: 0, duration: 2 }, 0)
     .from('.hero .macros i, .hero .bar i', { scaleX: 0, transformOrigin: 'left', stagger: 0.06, duration: 1 }, 0.75)
     .fromTo('.hero .spark path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 0.75);
@@ -399,21 +398,43 @@
   /* ---- bento visuals ---- */
   var meals = document.querySelector('.meals-vis');
   if (meals) {
-    // Rotate the suggestion list like the in-app refresh button.
+    // Like the in-app refresh button: each tap (and the slow auto-rotation) brings the next three
+    // ideas from a list for the page language. Sample values per portion; English has no Turkish dishes.
+    var MEALS = {
+      tr: [['Mercimek çorbası', 178], ['Tavuk şiş', 254], ['Yoğurtlu yulaf', 312],
+           ['Bulgur pilavı', 231], ['Izgara köfte', 286], ['Menemen', 220],
+           ['Etli nohut', 340], ['Fırında somon', 330], ['Kuru fasulye', 290],
+           ['Tavuklu makarna', 450], ['Peynirli omlet', 260], ['Muzlu süt', 190]],
+      en: [['Chicken & rice bowl', 480], ['Salmon & potatoes', 520], ['Oatmeal with banana', 310],
+           ['Greek yogurt & berries', 220], ['Turkey sandwich', 390], ['Tuna pasta salad', 450],
+           ['Omelette & toast', 340], ['Bean chili', 380], ['Peanut butter toast', 290],
+           ['Beef stir-fry with noodles', 560], ['Cottage cheese & fruit', 210], ['Banana smoothie', 240]]
+    };
     var refreshBtn = meals.querySelector('.refresh');
+    var mealPos = 3;
+    var mealLang = function () { return lang() === 'en' ? 'en' : 'tr'; };
     var shuffle = function () {
       var cards = meals.querySelectorAll('.mcard');
+      var list = MEALS[mealLang()];
       gsap.to(refreshBtn, { rotate: '+=360', duration: 0.6, ease: 'power2.inOut' });
       gsap.to(cards, { x: 30, opacity: 0, stagger: 0.05, duration: 0.25, ease: 'power2.in' });
       gsap.delayedCall(0.45, function () {
-        meals.insertBefore(cards[cards.length - 1], cards[0]);
-        gsap.fromTo(meals.querySelectorAll('.mcard'), { x: -30, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.06, duration: 0.4, ease: 'power3.out' });
+        Array.prototype.forEach.call(cards, function (card, i) {
+          var m = list[(mealPos + i) % list.length];
+          card.querySelector('b').textContent = m[0];
+          card.querySelector('span').textContent = fmt(m[1]) + ' kcal';
+        });
+        mealPos = (mealPos + cards.length) % list.length;
+        gsap.fromTo(cards, { x: -30, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.06, duration: 0.4, ease: 'power3.out' });
       });
     };
     var mealLoop;
+    var startLoop = function () { clearInterval(mealLoop); mealLoop = setInterval(shuffle, 4000); };
+    refreshBtn.addEventListener('click', function () { shuffle(); startLoop(); });
+    document.addEventListener('fw:lang', function () { mealPos = 0; shuffle(); });
     ST.create({ trigger: meals, start: 'top 90%', end: 'bottom 10%',
       onToggle: function (self) {
-        if (self.isActive) { mealLoop = setInterval(shuffle, 2600); } else { clearInterval(mealLoop); }
+        if (self.isActive) { startLoop(); } else { clearInterval(mealLoop); }
       } });
   }
   var glassWater = document.querySelector('.glass .water');

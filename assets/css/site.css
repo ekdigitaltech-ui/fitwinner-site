@@ -419,7 +419,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; bord
 .meals-vis { display: grid; align-content: center; gap: 8px; padding: 14px 64px 14px 14px; }
 .mcard { display: flex; justify-content: space-between; background: var(--surface-2); border-radius: 12px; padding: 10px 14px; font-size: 14px; border-left: 3px solid var(--green); }
 .mcard span { color: var(--muted); font-family: var(--font-num); }
-.refresh { position: absolute; right: 14px; top: 50%; margin-top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 18px; cursor: default; }
+.refresh { position: absolute; right: 14px; top: 50%; margin-top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer; }
 /* fluid */
 .fluid-vis { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 16px 20px; }
 .glass { position: relative; width: 74px; height: 120px; border: 2px solid rgba(255, 255, 255, .3); border-top: 0; border-radius: 0 0 18px 18px; overflow: hidden; display: grid; place-items: center; }
