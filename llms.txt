@@ -8,10 +8,10 @@ Türkçe: FitWinner, kalori takibini antrenmanınla birleştiren bir iPhone ve A
 - Daily calorie target that follows training: planned and completed workouts change that day's target
 - Macro targets (protein, carbohydrate, fat) that follow the calorie target
 - Daily form score from sleep, fatigue, muscle soreness, stress and training load; Apple Health data (resting heart rate, HRV, sleep) is included when connected with its separate consent
-- Weekly training plan; days before a match or race are marked (the user decides sessions and their length)
+- Weekly training plan built by the user (the app does not generate or calculate a plan); the 3 days before a match or race are marked as taper days, and easing the load is suggested if the form score stays low for 3 days
 - Meal timing around training (before, during, after a session) and food suggestions from remaining calories
 - Food logging with a food database that includes Turkish dishes; recipes built from ingredients
-- Fluid tracking, a general supplement catalogue with evidence levels (no personal recommendations or doses), workout reminders with "Done" / "Snooze"
+- Fluid tracking, a neutral supplement catalogue (short research summary, general dose range, risks; no personal recommendations), workout reminders with "Done" / "Snooze"
 - Coach answering preset questions on the phone (no free-text input); user guide (PDF): https://fitwinner.app/handbook/
 
 ## Key facts
