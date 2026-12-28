@@ -52,7 +52,7 @@
     's3.t': 'Recovery and form score',
     's3.p': 'Each day, a short check-in lets you note your sleep duration and quality, fatigue, muscle soreness and stress; if you connect Apple Health with its separate consent, your resting heart rate and HRV are taken into account too. Today\'s values are compared with your own values from the last 28 days rather than with other people\'s, the balance of your training load over the past week is added with a smaller weight, and the result becomes a form score between 0 and 100. Your first score appears after at least seven days of check-ins and is shown with lower confidence during the first two weeks. On days when the score is low, that day\'s workout is made lighter.',
     's3.band': 'Good · steady', 's3.c1': 'Sleep', 's3.c2': 'Fatigue', 's3.c3': 'Soreness',
-    's4.t': 'A weekly plan that prepares you for match day',
+    's4.t': 'Plan your week around match day',
     's4.p': 'Your training calendar, weekly plan and training load sit together on a single screen. The days before a match or race you\'ve added to your calendar are marked in your plan; you decide your sessions and their length. Meal ideas also adapt to that day\'s workout and your remaining calories.',
     's4.scr': 'This week', 's4.d1': 'Mon', 's4.d2': 'Tue', 's4.d3': 'Wed', 's4.d4': 'Thu', 's4.d5': 'Fri', 's4.d6': 'Sat',
     's4.x1': 'Strength', 's4.x2': 'Sport-specific', 's4.x3': 'Active recovery', 's4.x4': 'Plyometric', 's4.x5': 'Taper · light', 's4.x6': 'Match',
