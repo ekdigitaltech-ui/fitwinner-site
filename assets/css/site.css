@@ -140,6 +140,8 @@ p { margin: 0; }
 .hero-phone { position: absolute; left: 50%; top: 50%; margin: -325px 0 0 -150px; }
 
 .scr { position: absolute; inset: 0; padding: 54px 14px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: var(--text); }
+.scr.scr-shot { padding: 0; display: block; background: #000; }
+.scr.scr-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .scr-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin: -40px 6px 10px; }
 .scr-top b { color: var(--text); font-size: 14px; }
 .scr-top .dots { letter-spacing: -2px; font-size: 8px; }
