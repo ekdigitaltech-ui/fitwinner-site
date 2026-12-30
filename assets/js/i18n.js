@@ -121,7 +121,7 @@
     'a7': 'Your calorie and macro targets, form score, calendar and reminders are free, and the health screening and safety warnings are free in every version. The free version lets you log up to 2 workouts a week and ask the Coach 3 questions a week. Form and week comments, unlimited workout logging and Coach, your own programs, the monthly report and (outside Türkiye) optional AI comments are part of Premium.',
     'mo.k2': 'General health supplements', 'mo.k3': 'Common supplements',
     'cl.title': 'Set your goals based on your own data rather than guesses.',
-    'ft.addr': 'Sepapaja tn 6, 15551 Tallinn, Estonia', 'ft.med1': 'Consumer mediator for consumers in France: if you have contacted us and have not received a satisfactory answer, you may refer the matter free of charge to', 'ft.med2': '',
+    'ft.addr': 'Sepapaja tn 6, 15551 Tallinn, Estonia', 'ft.med1': 'Consumer mediator for consumers in France (Code de la consommation, Art. L.612-1): if a prior written complaint to us has not been resolved, you may refer the matter free of charge to', 'ft.med2': ' (within one year of your written complaint)',
     'ft.legal': 'Legal', 'ft.privacy': 'Privacy Policy', 'ft.terms': 'Terms of Use', 'ft.kvkk': 'KVKK Notice', 'ft.healthData': 'Consumer Health Data Privacy Policy', 'ft.contact': 'Contact',
     'ft.tm': 'Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. FitWinner is for general information and does not replace medical advice.'
   };
