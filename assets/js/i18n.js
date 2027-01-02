@@ -17,7 +17,7 @@
     'm.target': 'Daily target', 'm.protein': 'Protein', 'm.carbs': 'Carbs', 'm.fat': 'Fat',
     'm.form': 'Form', 'm.good': 'good', 'm.calories': 'Calories', 'm.calendar': 'Calendar',
     'm.week': '4 sessions planned this week · match on Saturday',
-    'shot.home': 'assets/img/shots/en/home.webp', 'shot.calorie': 'assets/img/shots/en/calorie.webp', 'shot.form': 'assets/img/shots/en/form.webp', 'shot.calendar': 'assets/img/shots/en/calendar.webp', 'shot.food': 'assets/img/shots/en/food.webp',
+    'shot.home': 'assets/img/shots/en/home.webp', 'shot.calorie': 'assets/img/shots/en/calorie.webp', 'shot.form': 'assets/img/shots/en/form.webp', 'shot.calendar': 'assets/img/shots/en/calendar.webp?v=20270102a', 'shot.food': 'assets/img/shots/en/food.webp',
     'nav.sports': 'Sports',
     'sp.football': 'Football', 'sp.running': 'Running', 'sp.basketball': 'Basketball', 'sp.swimming': 'Swimming',
     'sp.tennis': 'Tennis', 'sp.cycling': 'Cycling', 'sp.boxing': 'Boxing', 'sp.volleyball': 'Volleyball',
